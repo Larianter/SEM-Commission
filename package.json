@@ -2,15 +2,19 @@
   "name": "sem-commission",
   "version": "1.0.0",
   "description": "GitHub repository for Group 6 of the Software Engineering &amp; Modeling course at Turku University of Applied Sciences",
-  "main": "index.js",
+  "main": "server.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "better-sqlite3": "^12.5.0",
     "express": "^5.1.0",
+    "mikro-orm": "^6.6.1",
     "nodemon": "^3.1.11"
   }
 }
