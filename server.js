@@ -4,6 +4,8 @@ import priceReportRoutes from './routes/priceReport.js';
 
 const server = express();
 
+server.use(express.json());
+
 const db = new Database('database.db', {verbose: console.log});
 
 server.use('/api/price-reports', priceReportRoutes);
