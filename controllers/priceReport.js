@@ -2,7 +2,7 @@ import { insertPriceReport } from '../repositories/priceReport.js';
 
 export function createPriceReport(req, res) {
 
-    console.log("BODY:", req.body);
+    console.log("Data:", req.body);
 
     const { barcodeType, gtin, price, latitude, longitude } = req.body;
 

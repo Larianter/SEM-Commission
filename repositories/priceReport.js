@@ -1,4 +1,4 @@
-import db from '../db.js';
+import db from '../server.js';
 
 export function insertPriceReport(report) {
     const stmt = db.prepare(`
