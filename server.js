@@ -6,7 +6,7 @@ const server = express();
 
 const db = new Database('database.db', {verbose: console.log});
 
-server.post('/api/price-reports', priceReportRoutes);
+server.use('/api/price-reports', priceReportRoutes);
 
 server.listen(3000, () => {
     console.log(`Server is running on http://localhost:3000`)
