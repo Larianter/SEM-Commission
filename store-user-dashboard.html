@@ -1,0 +1,61 @@
+<html>
+    <body>
+        <div class ="store-user-dashboard">
+         <h1>Store User Dashboard</h1>
+            <div class ="add-product">
+                <h2>Add Products</h2>
+                <form>
+                    <label for="product-name">Product Name:</label>
+                    <input type="text" id="product-name" name="product-name">
+                    <label for="product-price">Product Price:</label>
+                    <input type="number" id="product-price" name="product-price">
+                    <button type="submit">Add Product</button>
+                </form>
+            </div>
+            <div class ="remove-product">
+                <h2>Remove Products</h2>
+                <form>
+                    <label for="product-name">Product Name:</label>
+                    <input type="text" id="product-name" name="product-name">
+                    <button type="submit">Remove Product</button>
+                </form>
+            </div>
+            <div class ="search-products">
+                <h2>Search Products</h2>
+                <form>
+                    <label for="product-name">By Product Name:</label>
+                    <input type="text" id="product-name" name="product-name">
+                    <button type="submit">Search Product by Name</button></div> 
+                        <output id="search-results"></output>
+                    <div> 
+                        <label for="product-id">Product by ID:</label>
+                        <input type="number" id="product-id" name="product-id">
+                        <button type="submit">Search Product by ID</button>
+                            <output id="search-results"></output> <!-- Output element to display search results, needs to be fully modified -->
+                    </div> 
+                </form>
+            </div>
+                <div class ="discounts">
+                <h2>Add Discounts</h2>
+                <form>
+                    <label for="product-id">Discounted Product ID:</label>
+                    <input type="text" id="product-id" name="product-id">
+                    <label for="discount-price">Discount Price:</label>
+                    <input type="number" id="discount-price" name="discount-price">
+                    <button type="submit">Add Discount</button>
+                </form>
+            </div>
+                <div class ="add-batch-discounts">
+                    <h2>Add Discounts in batches</h2> <!-- later -->
+                    <form>
+
+                    </form>
+                </div>
+
+            <div class="discounted-products">
+                <h3>Discounted Products:</h3>
+                <ul id="discounted-products"></ul> <!-- Need to show list of discounted products -->
+            </div>
+        </div>
+    </body>
+</html>
