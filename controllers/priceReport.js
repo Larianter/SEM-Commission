@@ -1,25 +1,23 @@
 import { insertPriceReport } from '../repositories/priceReport.js';
 
-export function createPriceReport(req, res) {
+export async function createPriceReport(req, res) {
+  const { barcodeType, gtin, price, latitude, longitude } = req.body;
 
-    console.log("Data:", req.body);
+  if (!gtin || !price || !latitude || !longitude) {
+    return res.status(400).json({ error: 'Missing required fields' });
+  }
 
-    const { barcodeType, gtin, price, latitude, longitude } = req.body;
+  const em = req.app.locals.orm.em.fork();
+  const priceReport = await insertPriceReport(em, {
+    barcodeType,
+    gtin,
+    price,
+    latitude,
+    longitude,
+  });
 
-    if (!gtin || !price || !latitude || !longitude) {
-        return res.status(400).json({ error: "Missing required fields" });
-    }
-
-    const result = insertPriceReport({
-        barcodeType,
-        gtin,
-        price,
-        latitude,
-        longitude
-    });
-
-    res.json({
-        success: true,
-        id: result.lastInsertRowid
-    });
+  res.json({
+    success: true,
+    id: priceReport.id,
+  });
 }

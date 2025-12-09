@@ -1,17 +1,18 @@
+import 'reflect-metadata';
 import express from 'express';
-import Database from 'better-sqlite3';
-import priceReportRoutes from './routes/priceReport.js';
+import { MikroORM } from '@mikro-orm/sqlite';
+import config from './mikro-orm.config.js';
+import priceReportRouter from './routes/priceReport.js';
 
-const server = express();
+const app = express();
+app.use(express.json());
 
-server.use(express.json());
 
-const db = new Database('database.db', {verbose: console.log});
+const orm = await MikroORM.init(config);
+app.locals.orm = orm; 
 
-server.use('/api/price-reports', priceReportRoutes);
+app.use('/price-reports', priceReportRouter);
 
-server.listen(3000, () => {
-    console.log(`Server is running on http://localhost:3000`)
-})
-
-export default db;
+app.listen(3000, () => {
+    console.log('Server running on http://localhost:3000');
+});
