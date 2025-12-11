@@ -11,7 +11,7 @@ app.use(express.json());
 const orm = await MikroORM.init(config);
 app.locals.orm = orm; 
 
-app.use('/price-reports', priceReportRouter);
+app.use('/price-reports', priceReportRouter,);
 
 app.listen(3000, () => {
     console.log('Server running on http://localhost:3000');

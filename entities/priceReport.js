@@ -8,6 +8,6 @@ export const PriceReport = new EntitySchema({
     gtin: { type: 'string' },
     price: { type: 'number' },
     latitude: { type: 'number' },
-    longitude: { type: 'number' },
+    longitude: { type: 'number' }
   },
 });

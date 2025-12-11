@@ -1,4 +1,5 @@
-import { insertPriceReport } from '../repositories/priceReport.js';
+import { insertPriceReport } from '/repositories/priceReport.js';
+
 
 export async function createPriceReport(req, res) {
   const { barcodeType, gtin, price, latitude, longitude } = req.body;
@@ -20,4 +21,4 @@ export async function createPriceReport(req, res) {
     success: true,
     id: priceReport.id,
   });
-}
+};
