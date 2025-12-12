@@ -1,8 +1,8 @@
 import express from 'express';
 import { createPriceReport } from '../controllers/priceReport.js';
 
-const router = express.Router();
+const Router = express.Router();
 
-router.post('/', createPriceReport);
+Router.post('/', createPriceReport);
 
-export default router;
+export default Router;
