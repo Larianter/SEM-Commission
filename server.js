@@ -16,10 +16,10 @@ app.locals.orm = orm;
 app.use('/price-reports', priceReportRouter);
 
 const key = fs.readFileSync('./cert/key.pem');
-const cert = fs.readFileSync('/cert/cert.pem');
+const cert = fs.readFileSync('./cert/cert.pem');
 
 const server = https.createServer({ key, cert }, app);
 
-server.listen(443, () => {
-    console.log('HTTPS server running on http://localhost:3000');
+server.listen(8443, () => {
+    console.log('HTTPS server running on http://localhost:8443');
 });

@@ -16,6 +16,7 @@
     "better-sqlite3": "^12.5.0",
     "express": "^5.1.0",
     "mikro-orm": "^6.6.1",
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.1.11",
+    "typescript": "^5.9.3"
   }
 }
