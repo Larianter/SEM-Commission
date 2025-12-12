@@ -5,12 +5,19 @@ import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import express from 'express';
 import Router from './routes/index.js'
+import config from './mikro-orm.config.js';
+import { MikroORM } from '@mikro-orm/core';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const app = express();
 app.use(express.json());
+
+const db = async () => {
+    const orm = await MikroORM.init(config)
+    app.locals.orm = orm
+}
 
 app.use('/', Router);
 
@@ -22,3 +29,5 @@ const server = https.createServer({ key, cert }, app);
 server.listen(8443, () => {
     console.log('HTTPS server running on http://localhost:8443');
 });
+
+db().catch(console.error);
