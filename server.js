@@ -1,4 +1,6 @@
 import 'reflect-metadata';
+import fs from 'fs';
+import https from "https";
 import express from 'express';
 import { MikroORM } from '@mikro-orm/sqlite';
 import config from './mikro-orm.config.js';
@@ -13,6 +15,11 @@ app.locals.orm = orm;
 
 app.use('/price-reports', priceReportRouter);
 
-app.listen(3000, () => {
-    console.log('Server running on http://localhost:3000');
+const key = fs.readFileSync('./cert/key.pem');
+const cert = fs.readFileSync('/cert/cert.pem');
+
+const server = https.createServer({ key, cert }, app);
+
+server.listen(443, () => {
+    console.log('HTTPS server running on http://localhost:3000');
 });
