@@ -30,4 +30,4 @@ server.listen(8443, () => {
     console.log('HTTPS server running on http://localhost:8443');
 });
 
-db().catch(console.error);
+db()

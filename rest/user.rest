@@ -1,0 +1,18 @@
+### Add Products to Store
+POST https://localhost:8443/user/1/products
+Content-Type: application/json
+
+[
+  {
+    "gtin": 1234567890123,
+    "productName": "Milk 1L",
+    "price": 1.99,
+    "date": "2025-12-12T15:00:00.000Z",
+    "reduction": 0
+  },
+  {
+    "gtin": 9876543210987,
+    "productName": "Bread",
+    "price": 2.49
+  }
+]
