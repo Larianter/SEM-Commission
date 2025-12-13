@@ -2,7 +2,7 @@ import { EntityManager } from "@mikro-orm/core";
 import { UserRepository } from "../repositories/UserRepository.js";
 import { StoreRepository } from "../repositories/StoreRepository.js";
 import { ProductRepository } from "../repositories/ProductRepository.js";
-import { User } from "../entities/user.entity.js";
+import { User, userStatus, userRole } from "../entities/user.entity.js";
 import { Store } from "../entities/store.entity.js";
 import { Product } from "../entities/product.entity.js";
 import bcrypt from 'bcrypt';
@@ -23,8 +23,8 @@ export class UserService {
         const passwordHash = await bcrypt.hash(user.password, 10);
         user.password = passwordHash;
 
-        user.locked = false;
-        user.admin = false;
+        user.status = userStatus.PENDING;
+        user.admin = userRole.STORE;
 
         return this.userRepo.create(user);
     }
