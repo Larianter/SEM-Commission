@@ -1,6 +1,8 @@
 import { EntityManager } from "@mikro-orm/core";
 import { Store } from "../../entities/store.entity.js";
 import { Product } from "../../entities/product.entity.js";
+import { storeInput } from "../../entities/store.entity.js";
+import { User, userInput } from "../../entities/user.entity.js";
 
 interface ProductInput {
     gtin: number;
@@ -32,6 +34,35 @@ const addProduct = async (em: EntityManager, storeId: number, products: ProductI
     await em.flush();
     
     return productCache;
-}
+};
 
-export const userService = { addProduct };
+const addStore = async (em: EntityManager, owner: number, store: storeInput) => {
+    const storeUser = await em.findOneOrFail(User, {id: owner})
+
+    let newStore = em.create(Store, {
+        storeName: store.storeName,
+        lat: store.lat,
+        lon: store.lon,
+        owner: storeUser,
+        products: []
+    });
+
+    em.persist(newStore);
+    await em.flush();
+};
+
+const registerUser = async (em: EntityManager, user: userInput) => {
+
+    let newUser = em.create(User, {
+        username: user.username,
+        password: user.password,
+        locked: user.locked,
+        admin: user.admin
+    })
+
+    em.persist(newUser);
+    await em.flush();
+};
+
+
+export const userService = { addProduct, addStore, registerUser };

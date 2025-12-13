@@ -2,6 +2,15 @@ import { Entity, PrimaryKey, Property, OneToMany, ManyToOne, Collection } from '
 import { User } from './user.entity.js';
 import { Product } from './product.entity.js';
 
+export interface storeInput {
+  id: number;
+  storeName: string;
+  lat: number;
+  lon: number;
+  owner: number;
+  products: number[];
+}
+
 @Entity()
 export class Store {
 

@@ -7,6 +7,7 @@ import express from 'express';
 import Router from './routes/index.js'
 import config from './mikro-orm.config.js';
 import { MikroORM } from '@mikro-orm/core';
+import { ormMiddleware } from "./middleware/ormMiddleware.js"
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -14,20 +15,25 @@ const __dirname = dirname(__filename);
 const app = express();
 app.use(express.json());
 
-const db = async () => {
+const start = async () => {
     const orm = await MikroORM.init(config)
+
+    await orm.schema.refreshDatabase()
+    
     app.locals.orm = orm
-}
 
-app.use('/', Router);
+    app.use(ormMiddleware(app.locals.orm))
 
-const key = fs.readFileSync(join(__dirname, "cert", "key.pem"));
-const cert = fs.readFileSync(join(__dirname, "cert", "cert-pem"));
+    app.use('/', Router);
 
-const server = https.createServer({ key, cert }, app);
+    const key = fs.readFileSync(join(__dirname, "cert", "key.pem"));
+    const cert = fs.readFileSync(join(__dirname, "cert", "cert-pem"));
 
-server.listen(8443, () => {
-    console.log('HTTPS server running on http://localhost:8443');
-});
+    const server = https.createServer({ key, cert }, app);
 
-db()
+    server.listen(8443, () => {
+        console.log('HTTPS server running on http://localhost:8443');
+    });
+};
+
+start();

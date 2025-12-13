@@ -11,6 +11,11 @@ export default defineConfig({
   debug: true,
   entities: [User, Store, Product],
   entitiesTs: [User, Store, Product],
+  migrations: {
+    path: './src/migrations',
+    pathTs: './src/migrations',
+    glob: '!(*.d).{ts,js}',
+  },
   metadataProvider: TsMorphMetadataProvider,
   allowGlobalContext: true,
 });

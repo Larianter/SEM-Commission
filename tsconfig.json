@@ -38,6 +38,6 @@
     "moduleDetection": "force",
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "src/mikro-orm.config.js"],
   "exclude": ["node_modules", "dist"]
 }

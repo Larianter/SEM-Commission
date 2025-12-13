@@ -1,3 +1,26 @@
+### Add new store user
+POST https://localhost:8443/user/new
+Content-Type: application/json
+
+{
+  "username": "Mister Tokmanni",
+  "password": "debugpass",
+  "locked": true,
+  "admin": false
+}
+
+### Add new store
+POST https://localhost:8443/user/1/stores
+Content-Type: application/json
+
+{
+  "storeName": "LIDL",
+  "lat": 27.20,
+  "lon": 11.11,
+  "owner": 1,
+  "products": []
+}
+
 ### Add Products to Store
 POST https://localhost:8443/user/1/products
 Content-Type: application/json
