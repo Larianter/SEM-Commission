@@ -1,0 +1,41 @@
+### Add new store user
+POST https://localhost:8443/user/new
+Content-Type: application/json
+
+{
+  "username": "Mister Tokmanni",
+  "password": "debugpass",
+  "locked": true,
+  "admin": false
+}
+
+### Add new store
+POST https://localhost:8443/user/1/stores
+Content-Type: application/json
+
+{
+  "storeName": "LIDL",
+  "lat": 27.20,
+  "lon": 11.11,
+  "owner": 1,
+  "products": []
+}
+
+### Add Products to Store
+POST https://localhost:8443/user/1/products
+Content-Type: application/json
+
+[
+  {
+    "gtin": 1234567890123,
+    "productName": "Milk 1L",
+    "price": 1.99,
+    "date": "2025-12-12T15:00:00.000Z",
+    "reduction": 0
+  },
+  {
+    "gtin": 9876543210987,
+    "productName": "Bread",
+    "price": 2.49
+  }
+]
