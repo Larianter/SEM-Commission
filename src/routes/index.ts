@@ -1,6 +1,6 @@
 import express from 'express';
 import PriceReport from './priceReport.js';
-import user from "../modules/user/user.routes.js"
+import user from "./userRoutes.js"
 import { Request, Response } from 'express';
 
 const Router = express.Router();

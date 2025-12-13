@@ -1,5 +1,7 @@
 import { Entity, PrimaryKey, Property } from "@mikro-orm/core";
 
+// Mitä osia tästä käytetään? userstatus on ihan hyvä heitto, mutta implementaatio?
+
 export const userRole = {
   ADMIN: 'admin',
   STORE: 'store',

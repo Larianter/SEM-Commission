@@ -1,13 +1,6 @@
 import { Entity, PrimaryKey, Property, OneToMany, Collection } from '@mikro-orm/core';
 import { Store } from './store.entity.js';
 
-export interface userInput {
-  username: string;
-  password: string;
-  locked: boolean;
-  admin: boolean;
-}
-
 @Entity()
 export class User {
 

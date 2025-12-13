@@ -3,17 +3,17 @@ import { Entity, PrimaryKey, Property } from "@mikro-orm/core";
 @Entity()
 export class AdminActionLog {
   @PrimaryKey()
-  id;
+  id!: number;
 
   @Property()
-  adminId;
+  adminId!: number;
 
   @Property()
-  actionType;
+  actionType!: string;
 
   @Property()
-  targetuserId;
+  targetUserId!: number;
 
   @Property({ onCreate: () => new Date () })
-  timestamp;
+  timestamp!: Date;
 };
