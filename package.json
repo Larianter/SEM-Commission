@@ -2,7 +2,7 @@
   "name": "sem-commission",
   "version": "1.0.0",
   "description": "GitHub repository for Group 6 of the Software Engineering &amp; Modeling course at Turku University of Applied Sciences",
-  "main": "server.js",
+  "main": "server.ts",
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
