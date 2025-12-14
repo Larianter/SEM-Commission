@@ -2,7 +2,7 @@ import bcrypt from 'bcrypt';
 import { EntityManager } from '@mikro-orm/core';
 import { UserRepository } from '../repositories/UserRepository.js';
 import { AdminActionLogger } from './AdminActionLogger.js';
-import { User } from '../entities/user.entity.js';
+import { User, userRole, userStatus } from '../entities/user.entity.js';
 
 export class AdminService {
   private userRepo: UserRepository;
@@ -14,7 +14,7 @@ export class AdminService {
   }
 
   async approveUser(userId: number, adminId: number): Promise<void> {
-    await this.userRepo.updateStatus(userId, 'active');
+    await this.userRepo.updateStatus(userId, userStatus.ACTIVE);
     await this.actionLogger.log(adminId, 'approve_user', userId);
   }
 
@@ -24,12 +24,12 @@ export class AdminService {
   }
 
   async lockUser(userId: number, adminId: number): Promise<void> {
-    await this.userRepo.updateStatus(userId, 'locked');
+    await this.userRepo.updateStatus(userId, userStatus.LOCKED);
     await this.actionLogger.log(adminId, 'lock_user', userId);
   }
 
   async unlockUser(userId: number, adminId: number): Promise<void> {
-    await this.userRepo.updateStatus(userId, 'active');
+    await this.userRepo.updateStatus(userId, userStatus.ACTIVE);
     await this.actionLogger.log(adminId, 'unlock_user', userId);
   }
 
@@ -43,8 +43,8 @@ export class AdminService {
     const adminUser = new User();
     adminUser.username = username;
     adminUser.password = passwordHash;
-    adminUser.admin = true;
-    adminUser.locked = false;
+    adminUser.role = userRole.ADMIN;
+    adminUser.status = userStatus.ACTIVE;
 
     const createdAdmin = await this.userRepo.create(adminUser);
 
