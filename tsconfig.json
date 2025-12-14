@@ -6,8 +6,8 @@
 
     // Environment Settings
     "module": "NodeNext",
-    "target": "ES2022",
     "moduleResolution": "NodeNext",
+    "target": "ES2022",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "lib": ["esnext"],
@@ -38,6 +38,14 @@
     "moduleDetection": "force",
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src/**/*.ts", "src/mikro-orm.config.js", "src/services/AdminActionLogger.js", "src/services/AdminService.ts", "src/repositories/UserRepository.js"],
+
+  
+  //ts-node
+  "ts-node": {
+    "esm": true,
+    "transpileOnly": true
+    },
+
+  "include": ["src/**/*.ts", "src/mikro-orm.config.js"],
   "exclude": ["node_modules", "dist"]
 }

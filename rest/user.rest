@@ -5,8 +5,8 @@ Content-Type: application/json
 {
   "username": "Mister Tokmanni",
   "password": "debugpass",
-  "locked": true,
-  "admin": false
+  "status": "locked",
+  "role": "store"
 }
 
 ### Add new store
