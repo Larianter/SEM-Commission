@@ -1,0 +1,24 @@
+### Create admin account
+POST https://localhost:8443/admin/create
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "adminpass"
+}
+
+### Approve user account
+POST https://localhost:8443/admin/1/approve
+Content-Type: application/json
+
+### Reject user account
+POST https://localhost:8443/admin/2/reject
+Content-Type: application/json
+
+### Lock user account
+POST https://localhost:8443/admin/1/lock
+Content-Type: application/json
+
+### Unlock user account
+POST https://localhost:8443/admin/1/unlock
+Content-Type: application/json

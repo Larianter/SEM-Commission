@@ -28,7 +28,7 @@ export class User {
   @Property()
   status;
 
-  @Property({ onCreate: () => new Date () }) // mihin tarkotukseen?
+  @Property({ onCreate: () => new Date () }) // purpose?
   createdAt;
 
   @Property({ onUpdate: () => new Date() })

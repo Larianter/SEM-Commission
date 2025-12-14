@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
 import { EntityManager } from '@mikro-orm/core';
 import { UserRepository } from '../repositories/UserRepository.js';
-import { AdminActionLogger } from './AdminActionLogger.js';
+import { AdminActionLogger } from './AdminActionLogger.js'; // require TS conversion
 import { User, userRole, userStatus } from '../entities/user.entity.js';
 
 export class AdminService {
