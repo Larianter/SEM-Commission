@@ -21,10 +21,15 @@ app.use(express.json());
 const startServer = async () => {
     
     const orm = await MikroORM.init(config);
+
+    // debug
+    console.log(orm.em);
+    console.log(orm.schema);
     
     app.locals.orm = orm;
-    
     app.use(ormMiddleware(orm));
+
+    await orm.schema.refreshDatabase() // this nukes the db each time, not for prod
     
     app.use('/', Router);
 

@@ -24,7 +24,7 @@ export class UserService {
         user.password = passwordHash;
 
         user.status = userStatus.PENDING;
-        user.admin = userRole.STORE;
+        user.role = userRole.STORE;
 
         return this.userRepo.create(user);
     }

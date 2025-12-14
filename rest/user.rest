@@ -3,10 +3,21 @@ POST https://localhost:8443/user/new
 Content-Type: application/json
 
 {
-  "username": "Mister Tokmanni",
+  "username": "MisterTokmanni",
   "password": "debugpass",
-  "locked": true,
-  "admin": false
+  "status": "locked",
+  "role": "store"
+}
+
+### Add a second store user
+POST https://localhost:8443/user/new
+Content-Type: application/json
+
+{
+  "username": "ErkkiEsimerkki",
+  "password": "password123",
+  "status": "locked",
+  "role": "store"
 }
 
 ### Add new store
@@ -17,6 +28,18 @@ Content-Type: application/json
   "storeName": "LIDL",
   "lat": 27.20,
   "lon": 11.11,
+  "owner": 2,
+  "products": []
+}
+
+### Add a second new store
+POST https://localhost:8443/user/1/stores
+Content-Type: application/json
+
+{
+  "storeName": "Tokmanni",
+  "lat": 21.20,
+  "lon": 17.22,
   "owner": 1,
   "products": []
 }

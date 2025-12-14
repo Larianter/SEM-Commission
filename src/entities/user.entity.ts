@@ -28,7 +28,7 @@ export class User {
   status!: userStatus;
 
   @Enum(() => userRole)
-  admin!: userRole;
+  role!: userRole;
 
   @OneToMany(() => Store, store => store.owner)
   stores = new Collection<Store>(this);
