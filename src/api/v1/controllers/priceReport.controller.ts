@@ -12,6 +12,8 @@ export async function createPriceReport(
   req: Request<{}, {}, CreatePriceReportBody>,
   res: Response<CreatePriceReportResponse>
 ) {
+
+  console.log(req.body)
   const { barcodeType, gtin, price, latitude, longitude } = req.body;
 
   if (!barcodeType || !gtin || price === undefined || latitude === undefined || longitude === undefined) {
