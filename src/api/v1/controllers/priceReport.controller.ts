@@ -55,5 +55,5 @@ export async function findNearby(
   
     const labeled = addPriceLabels(results);
 
-  return res.json({ results: labeled });
+    return res.json({ results: labeled });
 }
