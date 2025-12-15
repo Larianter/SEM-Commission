@@ -1,12 +1,12 @@
 export interface ReduciblePrice {
   price: number;
-  reductionPercentage?: number | null;
+  reduction?: number | null;
 }
 
-export function applyReduction(item: ReduciblePrice): number {
-  if (!item.reductionPercentage || item.reductionPercentage <= 0) {
-    return item.price;
+export function applyReduction(product: ReduciblePrice): number {
+  if (!product.reduction || product.reduction <= 0) {
+    return product.price;
   }
 
-  return item.price * (1 - item.reductionPercentage / 100);
+  return product.price * (1 - product.reduction / 100);
 }

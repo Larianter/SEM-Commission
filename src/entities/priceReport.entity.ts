@@ -10,7 +10,7 @@ export class PriceReport {
   barcodeType!: string;
 
   @Property()
-  gtin!: string;
+  gtin!: number;
 
   @Property()
   price!: number;

@@ -31,8 +31,6 @@ const startServer = async () => {
     app.use(ormMiddleware(orm));
 
     await orm.schema.refreshDatabase() // this nukes the db each time, not for prod
-    
-    app.use('/api/v1', v1Router);
 
     // HTTPS setup
     const key = fs.readFileSync(join(__dirname, 'cert', 'key.pem'));

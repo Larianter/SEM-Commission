@@ -6,6 +6,7 @@ export async function insertPriceReport(
   data: Omit<PriceReport, 'id'>
 ): Promise<PriceReport> {
   const report = em.create(PriceReport, data);
-  await em.persistAndFlush(report);
+  em.persist(report);
+  await em.flush();
   return report;
 }

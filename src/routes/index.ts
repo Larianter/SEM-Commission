@@ -6,7 +6,7 @@ import { Request, Response } from 'express';
 
 const Router = express.Router();
 
-Router.use('/api', PriceReport)
+Router.use('/api/v1', PriceReport)
 Router.use('/user', user)
 Router.use('/admin', admin)
 Router.get('/', (req: Request, res: Response) => {

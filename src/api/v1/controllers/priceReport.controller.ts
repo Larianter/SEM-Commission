@@ -1,33 +1,24 @@
 import { Request, Response } from "express";
-import { insertPriceReport } from "../../../repositories/priceReport.js";
+import { EntityManager } from "@mikro-orm/core";
+import { insertPriceReport } from "../../../repositories/priceReportRepository.js";
 import { distanceKm } from "../../../services/distance.js";
 import { applyReduction } from "../../../services/priceReduction.js";
 import { addPriceLabels } from "../../../services/priceLabel.js";
+import { CreatePriceReportBody, CreatePriceReportResponse, FindNearbyRequest, FindNearbyResponse,NearbyPriceResult} from "../dto/priceReport.js";
+import { Product } from "../../../entities/product.entity.js";
 
-interface CreatePriceReportBody {
-  barcodeType?: string;
-  gtin: string;
-  price: number;
-  latitude: number;
-  longitude: number;
-}
 
 export async function createPriceReport(
   req: Request<{}, {}, CreatePriceReportBody>,
-  res: Response
+  res: Response<CreatePriceReportResponse>
 ) {
   const { barcodeType, gtin, price, latitude, longitude } = req.body;
 
-  if (
-    gtin === undefined ||
-    price === undefined ||
-    latitude === undefined ||
-    longitude === undefined
-  ) {
+  if (!barcodeType || !gtin || price === undefined || latitude === undefined || longitude === undefined) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
-  const em = req.app.locals.orm.em.fork();
+  const em: EntityManager = req.app.locals.orm.em.fork();
 
   const priceReport = await insertPriceReport(em, {
     barcodeType,
@@ -37,26 +28,31 @@ export async function createPriceReport(
     longitude,
   });
 
-  return res.status(201).json({
-    id: priceReport.id,
-  });
+  return res.status(201).json({ id: priceReport.id });
 }
 
-export async function findNearby(req: Request, res: Response) {
-  const { gtin, latitude, longitude } = req.body;
+export async function findNearby(
+  req: Request<{}, {}, FindNearbyRequest>,
+  res: Response<FindNearbyResponse>
+) {
+  const { gtin, latitude, longitude, radiusKm} = req.body;
 
-  const em = req.app.locals.orm.em.fork();
+  const em: EntityManager = req.app.locals.orm.em.fork();
 
-  const reports = await em.find('PriceReport', { gtin });
+  const products = await em.find(Product, {gtin}, {populate: ['store']});
 
-  const results = reports
-    .map(r => ({
-      price: applyReduction(r),
-      distanceKm: distanceKm(latitude, longitude, r.latitude, r.longitude),
-      latitude: r.latitude,
-      longitude: r.longitude,
+  const results: NearbyPriceResult[] = products
+    .map((p) => ({
+      price: applyReduction(p),
+      store: p.store.storeName,
+      distanceKm: distanceKm(latitude, longitude, p.store.lat, p.store.lon),
     }))
+    .filter(s => s.distanceKm <= radiusKm)
     .sort((a, b) => a.price - b.price);
 
-  res.json({ results: addPriceLabels(results) });
+
+  
+    const labeled = addPriceLabels(results);
+
+  return res.json({ results: labeled });
 }
