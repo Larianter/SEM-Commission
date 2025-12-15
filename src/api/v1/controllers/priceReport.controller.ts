@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import { EntityManager } from "@mikro-orm/core";
 import { insertPriceReport } from "../../../repositories/priceReportRepository.js";
-import { distanceKm } from "../../../services/distance.js";
-import { applyReduction } from "../../../services/priceReduction.js";
-import { addPriceLabels } from "../../../services/priceLabel.js";
+import { distanceKm } from "../../../util/distance.js";
+import { applyReduction } from "../../../util/priceReduction.js";
+import { addPriceLabels } from "../../../util/priceLabel.js";
 import { CreatePriceReportBody, CreatePriceReportResponse, FindNearbyRequest, FindNearbyResponse,NearbyPriceResult} from "../dto/priceReport.js";
 import { Product } from "../../../entities/product.entity.js";
 
