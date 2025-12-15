@@ -72,16 +72,26 @@ const unlockUser = async (req: Request, res: Response) => {
   }
 };
 
+// Create a new backend administrator
 const createAdmin = async (req: Request, res: Response) => {
   try {
     const em = req.app.locals.orm.em.fork();
     const service = getService(em);
 
-    const { username, password, adminId } = req.body;
+    const { username, password, creatorAdminId } = req.body;
 
-    const admin = await service.createAdmin(username, password, adminId);
+    if (!username || !password || !creatorAdminId) {
+      return res.status(400).json({ message: 'Missing parameters' });
+    }
 
-    res.status(201).json(admin);
+    const admin = await service.createAdmin(username, password, Number(creatorAdminId));
+
+    res.status(201).json({
+      id: admin.id,
+      username: admin.username,
+      status: admin.status,
+      role: admin.role,
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Failed to create admin' });
