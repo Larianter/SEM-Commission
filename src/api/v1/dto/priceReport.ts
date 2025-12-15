@@ -8,6 +8,7 @@ export interface CreatePriceReportBody {
 
 export interface FindNearbyRequest {
   gtin: number;
+  price: number;
   latitude: number;
   longitude: number;
   radiusKm: number;

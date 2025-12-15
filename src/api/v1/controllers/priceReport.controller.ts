@@ -35,7 +35,7 @@ export async function findNearby(
   req: Request<{}, {}, FindNearbyRequest>,
   res: Response<FindNearbyResponse>
 ) {
-  const { gtin, latitude, longitude, radiusKm} = req.body;
+  const { gtin, price, latitude, longitude, radiusKm} = req.body;
 
   const em: EntityManager = req.app.locals.orm.em.fork();
 
@@ -46,6 +46,7 @@ export async function findNearby(
       price: applyReduction(p),
       store: p.store.storeName,
       distanceKm: distanceKm(latitude, longitude, p.store.lat, p.store.lon),
+      differenceFromUser: price ? applyReduction(p) - price
     }))
     .filter(s => s.distanceKm <= radiusKm)
     .sort((a, b) => a.price - b.price);
