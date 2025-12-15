@@ -32,14 +32,12 @@ const startServer = async () => {
     
     app.locals.orm = orm;
     app.use(ormMiddleware(orm));
-
-    await orm.schema.refreshDatabase() // this nukes the db each time, not for prod
     
     app.use('/', Router);
 
     // HTTPS setup
     const key = fs.readFileSync(join(__dirname, 'cert', 'key.pem'));
-    const cert = fs.readFileSync(join(__dirname, 'cert', 'cert-pem'));
+    const cert = fs.readFileSync(join(__dirname, 'cert', 'cert.pem'));
     const server = https.createServer({ key, cert }, app);
 
     server.listen(8443, () => {
