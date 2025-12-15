@@ -9,7 +9,6 @@ import dotenv from 'dotenv';
 import config from './mikro-orm.config.js';
 import { ormMiddleware } from './middleware/ormMiddleware.js';
 import Router from './routes/index.js';
-import v1Router from './api/v1/index.js';
 
 dotenv.config();
 
