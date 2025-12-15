@@ -56,7 +56,7 @@ export class AdminService {
     admin.role = userRole.ADMIN;
 
     // Use EntityManager to persist new admin
-    await this.em.persistAndFlush(admin);
+    await this.em.persist(admin).flush();
 
     // Log the creation of a new admin
     await this.actionLogger.log(creatorAdminId, AdminActionType.CREATE_ADMIN, admin.id);
