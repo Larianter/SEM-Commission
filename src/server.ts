@@ -36,6 +36,9 @@ const startServer = async () => {
     const cert = fs.readFileSync(join(__dirname, 'cert', 'cert-pem'));
     const server = https.createServer({ key, cert }, app);
 
+    app.use('/', Router);
+
+
     server.listen(8443, () => {
         console.log('HTTPS server running on https://localhost:8443');
     });
