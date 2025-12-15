@@ -1,8 +1,8 @@
-import bcrypt from 'bcrypt';
+import { User, userRole, userStatus } from '../entities/user.entity';
 import { EntityManager } from '@mikro-orm/core';
-import { UserRepository } from '../repositories/UserRepository.js';
-import { AdminActionLogger } from './AdminActionLogger.js'; // require TS conversion
-import { User, userRole, userStatus } from '../entities/user.entity.js';
+import { UserRepository } from '../repositories/UserRepository';
+import { AdminActionLogger } from './AdminActionLogger';
+import { AdminActionType } from './AdminActionType';
 
 export class AdminService {
   private userRepo: UserRepository;
@@ -13,43 +13,54 @@ export class AdminService {
     this.actionLogger = new AdminActionLogger(em);
   }
 
+  /**
+   * Approve a user
+   */
   async approveUser(userId: number, adminId: number): Promise<void> {
     await this.userRepo.updateStatus(userId, userStatus.ACTIVE);
-    await this.actionLogger.log(adminId, 'approve_user', userId);
+    await this.actionLogger.log(adminId, AdminActionType.APPROVE_USER, userId);
   }
 
+  /**
+   * Reject a user (delete)
+   */
   async rejectUser(userId: number, adminId: number): Promise<void> {
     await this.userRepo.deleteUser(userId);
-    await this.actionLogger.log(adminId, 'reject_user', userId);
+    await this.actionLogger.log(adminId, AdminActionType.REJECT_USER, userId);
   }
 
+  /**
+   * Lock a user account
+   */
   async lockUser(userId: number, adminId: number): Promise<void> {
     await this.userRepo.updateStatus(userId, userStatus.LOCKED);
-    await this.actionLogger.log(adminId, 'lock_user', userId);
+    await this.actionLogger.log(adminId, AdminActionType.LOCK_USER, userId);
   }
 
+  /**
+   * Unlock a user account
+   */
   async unlockUser(userId: number, adminId: number): Promise<void> {
     await this.userRepo.updateStatus(userId, userStatus.ACTIVE);
-    await this.actionLogger.log(adminId, 'unlock_user', userId);
+    await this.actionLogger.log(adminId, AdminActionType.UNLOCK_USER, userId);
   }
 
-  async createAdmin(
-    username: string,
-    password: string,
-    adminId: number
-  ): Promise<User> {
-    const passwordHash = await bcrypt.hash(password, 10);
+  /**
+   * Create a new backend administrator
+   */
+  async createAdmin(username: string, password: string, creatorAdminId: number): Promise<User> {
+    const admin = new User();
+    admin.username = username;
+    admin.password = password;
+    admin.status = userStatus.ACTIVE;
+    admin.role = userRole.ADMIN;
 
-    const adminUser = new User();
-    adminUser.username = username;
-    adminUser.password = passwordHash;
-    adminUser.role = userRole.ADMIN;
-    adminUser.status = userStatus.ACTIVE;
+    // Use EntityManager to persist new admin
+    await this.em.persistAndFlush(admin);
 
-    const createdAdmin = await this.userRepo.create(adminUser);
+    // Log the creation of a new admin
+    await this.actionLogger.log(creatorAdminId, AdminActionType.CREATE_ADMIN, admin.id);
 
-    await this.actionLogger.log(adminId, 'create_admin', createdAdmin.id);
-
-    return createdAdmin;
+    return admin;
   }
 }
