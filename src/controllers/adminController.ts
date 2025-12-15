@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { EntityManager } from '@mikro-orm/core';
 import { AdminService } from '../services/AdminService.js';
+import { userStatus } from '../entities/user.entity';
 
 const getService = (em: EntityManager) => new AdminService(em);
 
@@ -12,9 +13,14 @@ const approveUser = async (req: Request, res: Response) => {
     const userId = Number(req.params.userId);
     const adminId = Number(req.body.adminId);
 
-    await service.approveUser(userId, adminId);
+    const user = await service.approveUser(userId, adminId);
 
-    res.status(204).send();
+    res.status(201).json({
+      id: user.id,
+      username: user.username,
+      status: user.status,
+      role: user.role,
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Failed to approve user' });
@@ -31,7 +37,7 @@ const rejectUser = async (req: Request, res: Response) => {
 
     await service.rejectUser(userId, adminId);
 
-    res.status(204).send();
+    res.status(201).json({ message: `User ${userId} deleted successfully` });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Failed to reject user' });
@@ -46,9 +52,14 @@ const lockUser = async (req: Request, res: Response) => {
     const userId = Number(req.params.userId);
     const adminId = Number(req.body.adminId);
 
-    await service.lockUser(userId, adminId);
+    const user = await service.lockUser(userId, adminId);
 
-    res.status(204).send();
+    res.status(201).json({
+      id: user.id,
+      username: user.username,
+      status: user.status,
+      role: user.role,
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Failed to lock user' });
@@ -63,9 +74,14 @@ const unlockUser = async (req: Request, res: Response) => {
     const userId = Number(req.params.userId);
     const adminId = Number(req.body.adminId);
 
-    await service.unlockUser(userId, adminId);
+    const user = await service.unlockUser(userId, adminId);
 
-    res.status(204).send();
+    res.status(201).json({
+      id: user.id,
+      username: user.username,
+      status: user.status,
+      role: user.role,
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Failed to unlock user' });
