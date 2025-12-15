@@ -1,11 +1,11 @@
 import { EntityManager } from "@mikro-orm/core";
-import { PriceReport } from "../entities/priceReport.js";
+import { PriceReport } from "../entities/priceReport.entity.js";
 
 export async function insertPriceReport(
   em: EntityManager,
-  report: Partial<typeof PriceReport>
-): Promise<typeof PriceReport> {
-  const priceReport = em.create(PriceReport, report);
-  await em.persistAndFlush(priceReport);
-  return priceReport;
+  data: Omit<PriceReport, 'id'>
+): Promise<PriceReport> {
+  const report = em.create(PriceReport, data);
+  await em.persistAndFlush(report);
+  return report;
 }

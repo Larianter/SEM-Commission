@@ -9,6 +9,7 @@ import dotenv from 'dotenv';
 import config from './mikro-orm.config.js';
 import { ormMiddleware } from './middleware/ormMiddleware.js';
 import Router from './routes/index.js';
+import v1Router from './api/v1/index.js';
 
 dotenv.config();
 
@@ -31,7 +32,7 @@ const startServer = async () => {
 
     await orm.schema.refreshDatabase() // this nukes the db each time, not for prod
     
-    app.use('/', Router);
+    app.use('/api/v1', v1Router);
 
     // HTTPS setup
     const key = fs.readFileSync(join(__dirname, 'cert', 'key.pem'));

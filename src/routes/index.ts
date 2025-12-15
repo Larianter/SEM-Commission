@@ -1,5 +1,5 @@
 import express from 'express';
-import PriceReport from './priceReport.js';
+import PriceReport from '../api/v1/routes/priceReport.routes.js';
 import user from "./userRoutes.js";
 import admin from "./adminRoutes.js";
 import { Request, Response } from 'express';
