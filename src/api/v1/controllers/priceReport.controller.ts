@@ -46,14 +46,14 @@ export async function findNearby(
       price: applyReduction(p),
       store: p.store.storeName,
       distanceKm: distanceKm(latitude, longitude, p.store.lat, p.store.lon),
-      differenceFromUser: price ? applyReduction(p) - price
+      differenceFromUser:price ? applyReduction(p) - price : undefined
     }))
     .filter(s => s.distanceKm <= radiusKm)
     .sort((a, b) => a.price - b.price);
 
 
   
-    const labeled = addPriceLabels(results);
+  const labeled = addPriceLabels(results);
 
-    return res.json({ results: labeled });
+  return res.json({ results: labeled });
 }

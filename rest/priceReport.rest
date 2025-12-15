@@ -1,5 +1,5 @@
-# Create a PriceReport
-POST https://localhost:8443/api/v1/price-reports
+### Create a new price report
+POST https://localhost:8443/price-reports
 Content-Type: application/json
 
 {
@@ -10,15 +10,24 @@ Content-Type: application/json
   "longitude": 22.2666
 }
 
-###
-
-# Find nearby prices
-POST https://localhost:8443/api/v1/price-reports/compare
+### Compare nearby products (with user price)
+POST https://localhost:8443/price-reports/compare
 Content-Type: application/json
 
 {
   "gtin": 1234567890123,
-  "price": 9.99
+  "price": 9.99,
+  "latitude": 60.4518,
+  "longitude": 22.2666,
+  "radiusKm": 10
+}
+
+### Compare nearby products (without user price)
+POST https://localhost:8443/price-reports/compare
+Content-Type: application/json
+
+{
+  "gtin": 1234567890123,
   "latitude": 60.4518,
   "longitude": 22.2666,
   "radiusKm": 10
