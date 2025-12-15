@@ -19,4 +19,25 @@ export class ProductRepository {
 
         return productEntities;
     }
+    async deleteProduct(id: number): Promise<void> {
+        const product = await this.em.findOneOrFail(Product, { gtin: id });
+        await this.em.remove(product).flush();
+    }
+    async addReduction(id: number, reduction: number): Promise<void> {
+        const product = await this.em.findOneOrFail(Product, { gtin: id });
+        product.reduction = reduction;
+        await this.em.flush();
+    }
+    async addGroupReduction(storeId: number, gtins: number[], reduction: number): Promise<number> {
+        const affectedCount = await this.em.nativeUpdate(
+            Product,
+            { 
+                store: storeId,
+                gtin: { $in: gtins } 
+            },
+            { reduction:reduction }
+        );
+        return affectedCount;
+    }
+            
 }

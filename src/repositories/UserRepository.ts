@@ -8,7 +8,7 @@ export class UserRepository {
         return this.em.findOneOrFail(User, { id });
     }
 
-    async create(userData: User): Promise<User> {
+    async createUser(userData: User): Promise<User> {
         const user = this.em.create(User, userData);
         this.em.persist(user);
         await this.em.flush();
@@ -26,5 +26,4 @@ export class UserRepository {
         const user = await this.em.findOneOrFail(User, { id })
         await this.em.remove(user).flush();
     }
-
   }

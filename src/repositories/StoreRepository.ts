@@ -9,10 +9,20 @@ export class StoreRepository {
         return this.em.findOneOrFail(Store, { id });
     }
 
-    async create(storeData: Store, owner: User): Promise<Store> {
-        const store = this.em.create(Store, { ...storeData, owner, products: [] });
-        this.em.persist(store);
+    async addStore(id: number, store: Store): Promise<void> {
+        const user = await this.em.findOneOrFail(User, { id });
+        user.stores.add(store);
         await this.em.flush();
-        return store;
+    }
+
+    async create(storeData: Store, owner: User): Promise<Store> {
+        const newStore = this.em.create(Store, {...storeData, owner});
+        await this.em.persist(newStore).flush();
+        return newStore;
+    }
+
+    async deleteStore(id: number): Promise<void> {
+        const store = await this.em.findOneOrFail(Store, { id });
+        await this.em.remove(store).flush();
     }
 }
