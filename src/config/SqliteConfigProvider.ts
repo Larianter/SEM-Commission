@@ -7,9 +7,9 @@ import { Migrator } from '@mikro-orm/migrations';
 export class SqliteConfigProvider implements DbConfigProviderInterface {
     getConfig(): Options {
         return defineConfig({
-          dbName: process.env.DB_NAME || 'db.sqlite',
+          dbName: process.env.DB_NAME || '/app/data/db.sqlite',
           debug: true,
-          entities: ['./src/entities/*.entity.ts'],
+          entities: ['./dist/entities/*.entity.js'],
           entitiesTs: ['./src/entities/*.entity.ts'],
           extensions: [Migrator],
           metadataProvider: TsMorphMetadataProvider,

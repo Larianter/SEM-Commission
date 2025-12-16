@@ -1,8 +1,8 @@
-import { User, userRole, userStatus } from '../entities/user.entity';
+import { User, userRole, userStatus } from '../entities/user.entity.js';
 import { EntityManager } from '@mikro-orm/core';
-import { UserRepository } from '../repositories/UserRepository';
-import { AdminActionLogger } from './AdminActionLogger';
-import { AdminActionType } from './AdminActionType';
+import { UserRepository } from '../repositories/UserRepository.js';
+import { AdminActionLogger } from './AdminActionLogger.js';
+import { AdminActionType } from '../entities/AdminActionLog.entity.js';
 
 export class AdminService {
   private userRepo: UserRepository;
@@ -61,7 +61,7 @@ export class AdminService {
    * Create a new backend administrator
    */
   async createAdmin(username: string, password: string, creatorAdminId: number): Promise<User> {
-    const admin = await this.userRepo.create({
+    const admin = await this.userRepo.createUser({
       username,
       password,
       status: userStatus.ACTIVE,

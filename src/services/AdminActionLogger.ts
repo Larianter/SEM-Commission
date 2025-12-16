@@ -1,5 +1,5 @@
 import { EntityManager } from "@mikro-orm/core";
-import { AdminActionLog, AdminActionType } from "../entities/AdminActionLog.entity";
+import { AdminActionLog, AdminActionType } from "../entities/AdminActionLog.entity.js";
 
 export class AdminActionLogger {
   private em: EntityManager;
