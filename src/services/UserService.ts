@@ -1,40 +1,41 @@
-import { EntityManager } from "@mikro-orm/core";
-import { UserRepository } from "../repositories/UserRepository.js";
-import { StoreRepository } from "../repositories/StoreRepository.js";
-import { ProductRepository } from "../repositories/ProductRepository.js";
-import { User, userStatus, userRole } from "../entities/user.entity.js";
-import { Store } from "../entities/store.entity.js";
-import { Product } from "../entities/product.entity.js";
+import { User, userStatus} from "../entities/user.entity.js";
 import bcrypt from 'bcrypt';
 
+export interface UserRepoInterface {
+    findById(id: number): Promise<User>;
+    createUser(user: User): Promise<User>;
+    updateStatus(id: number, status: userStatus.ACTIVE | userStatus.LOCKED): Promise<void>;
+    deleteUser(id: number): Promise<void>;
+}
 
 export class UserService {
-    private userRepo: UserRepository;
-    private storeRepo: StoreRepository;
-    private productRepo: ProductRepository;
-
-    constructor(private em: EntityManager) {
-        this.userRepo = new UserRepository(em);
-        this.storeRepo = new StoreRepository(em);
-        this.productRepo = new ProductRepository(em);
+    private userRepo: UserRepoInterface;
+    constructor(userRepo: UserRepoInterface) {
+        this.userRepo = userRepo;
     }
 
-    async registerUser(user: User): Promise<User> {
+    async createUser(user: User): Promise<User> {
         const passwordHash = await bcrypt.hash(user.password, 10);
         user.password = passwordHash;
-
-        user.status = userStatus.PENDING;
-        user.role = userRole.STORE;
-
-        return this.userRepo.create(user);
-    }
-    async addStore(ownerId: number, store: Store) {
-        const owner = await this.userRepo.findById(ownerId);
-        return this.storeRepo.create(store, owner);
+        return this.userRepo.createUser(user);
     }
 
-    async addProduct(storeId: number, products: Product[]) {
-        const store = await this.storeRepo.findById(storeId);
-        return this.productRepo.addProducts(store, products);
+    async findById(id: number): Promise<User> {
+        const user = await this.userRepo.findById(id);
+        if (!user) {
+            throw new Error(`User with id ${id} not found`);
+        }return user;
+    }
+    async updateStatus(id: number, status: userStatus.ACTIVE | userStatus.LOCKED) {
+        try {
+            await this.userRepo.updateStatus(id, status);
+        } catch (error) {
+            throw new Error(`User with id ${id} not found`);
+        }
+    }
+
+    async deleteUser(id: number) {
+        return this.userRepo.deleteUser(id);
     }
 }
+

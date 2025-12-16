@@ -6,9 +6,11 @@ import { dirname, join } from 'path';
 import express from 'express';
 import { MikroORM } from '@mikro-orm/core';
 import dotenv from 'dotenv';
-import config from './mikro-orm.config.js';
 import { ormMiddleware } from './middleware/ormMiddleware.js';
 import Router from './routes/index.js';
+
+import { DbConfigProviderInterface } from './config/dbConfigProviderInterface.js';
+import { SqliteConfigProvider } from './config/SqliteConfigProvider.js';
 
 dotenv.config();
 
@@ -19,6 +21,8 @@ const app = express();
 app.use(express.json());
 
 const startServer = async () => {
+    const configProvider: DbConfigProviderInterface = new SqliteConfigProvider();
+    const config = configProvider.getConfig();
     
     const orm = await MikroORM.init(config);
 
@@ -28,14 +32,12 @@ const startServer = async () => {
     
     app.locals.orm = orm;
     app.use(ormMiddleware(orm));
-
-    await orm.schema.refreshDatabase() // this nukes the db each time, not for prod
     
     app.use('/', Router);
 
     // HTTPS setup
     const key = fs.readFileSync(join(__dirname, 'cert', 'key.pem'));
-    const cert = fs.readFileSync(join(__dirname, 'cert', 'cert-pem'));
+    const cert = fs.readFileSync(join(__dirname, 'cert', 'cert.pem'));
     const server = https.createServer({ key, cert }, app);
 
     server.listen(8443, () => {

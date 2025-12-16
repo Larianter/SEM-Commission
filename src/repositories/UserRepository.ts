@@ -1,14 +1,15 @@
 import { EntityManager } from "@mikro-orm/core";
 import { User, userStatus } from "../entities/user.entity.js";
+import { UserRepoInterface } from "../services/UserService.js";
 
-export class UserRepository {
+export class UserRepository implements UserRepoInterface {
     constructor(private em: EntityManager) {}
 
     async findById(id: number): Promise<User> {
         return this.em.findOneOrFail(User, { id });
     }
 
-    async create(userData: User): Promise<User> {
+    async createUser(userData: User): Promise<User> {
         const user = this.em.create(User, userData);
         this.em.persist(user);
         await this.em.flush();
@@ -26,5 +27,4 @@ export class UserRepository {
         const user = await this.em.findOneOrFail(User, { id })
         await this.em.remove(user).flush();
     }
-
   }
