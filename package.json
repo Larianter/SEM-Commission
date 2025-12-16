@@ -9,8 +9,8 @@
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "migrate:create": "npx mikro-orm-esm migration-create",
-    "migrate:up": "npx mikro-orm-esm migration-up"
+    "migrate:create": "npx mikro-orm-esm migration:create",
+    "migrate:up": "npx mikro-orm-esm migration:up"
   },
   "keywords": [],
   "author": "",

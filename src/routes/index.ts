@@ -10,7 +10,7 @@ const Router = express.Router();
 
 Router.use('/api/v1', ApiV1)
 Router.use('/user', user)
-//Router.use('/store', store)
+Router.use('/store', store)
 Router.use('/product', product)
 Router.use('/admin', admin)
 Router.get('/', (req: Request, res: Response) => {
