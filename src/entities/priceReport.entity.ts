@@ -20,7 +20,4 @@ export class PriceReport {
 
   @Property()
   longitude!: number;
-
-  @Property({ nullable: true })
-  reductionPercentage?: number;
 }

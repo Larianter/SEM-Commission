@@ -5,9 +5,10 @@ Content-Type: application/json
 {
   "barcodeType": "EAN-13",
   "gtin": 1234567890123,
-  "price": 9.99,
+  "price": 20000,
   "latitude": 60.4518,
-  "longitude": 22.2666
+  "longitude": 22.2666,
+  "reductionPercentage":5
 }
 
 ### Compare nearby products (with user price)
@@ -16,8 +17,8 @@ Content-Type: application/json
 
 {
   "gtin": 1234567890123,
-  "price": 499,
+  "price": 50,
   "latitude": 60.17,
   "longitude": 24.94,
-  "radiusKm": 5
+  "radiusKm": 10000
 }

@@ -22,7 +22,7 @@ export interface CreatePriceReportResponse {
 export interface NearbyPriceResult {
   price: number;
   distanceKm: number;
-  label?: 'very inexpensive' | 'inexpensive' | 'average' | 'expensive' | 'very expensive';
+  label: 'very inexpensive' | 'inexpensive' | 'average' | 'expensive' | 'very expensive';
 }
 
 export interface FindNearbyResponse {
