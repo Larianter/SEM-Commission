@@ -7,8 +7,7 @@ Content-Type: application/json
   "gtin": 1234567890123,
   "price": 20000,
   "latitude": 60.4518,
-  "longitude": 22.2666,
-  "reductionPercentage":5
+  "longitude": 22.2666
 }
 
 ### Compare nearby products (with user price)
