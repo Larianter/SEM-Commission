@@ -9,13 +9,13 @@ export class StoreRepository {
         return this.em.findOneOrFail(Store, { id });
     }
 
-    async addStore(id: number, store: Store): Promise<void> {
+    async linkStoreToUser(id: number, store: Store): Promise<void> {
         const user = await this.em.findOneOrFail(User, { id });
         user.stores.add(store);
         await this.em.flush();
     }
 
-    async create(storeData: Store, owner: User): Promise<Store> {
+    async createStore(storeData: Store, owner: User): Promise<Store> {
         const newStore = this.em.create(Store, {...storeData, owner});
         await this.em.persist(newStore).flush();
         return newStore;
