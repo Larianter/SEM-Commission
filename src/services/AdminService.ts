@@ -1,8 +1,8 @@
-import { User, userRole, userStatus } from '../entities/user.entity';
+import { User, userRole, userStatus } from '../entities/user.entity.js';
 import { EntityManager } from '@mikro-orm/core';
-import { UserRepository } from '../repositories/UserRepository';
-import { AdminActionLogger } from './AdminActionLogger';
-import { AdminActionType } from '../entities/AdminActionLog.entity';
+import { UserRepository } from '../repositories/UserRepository.js';
+import { AdminActionLogger } from './AdminActionLogger.js';
+import { AdminActionType } from '../entities/AdminActionLog.entity.js';
 
 export class AdminService {
   private userRepo: UserRepository;
