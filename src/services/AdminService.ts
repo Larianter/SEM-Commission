@@ -3,6 +3,7 @@ import { EntityManager } from '@mikro-orm/core';
 import { UserRepository } from '../repositories/UserRepository.js';
 import { AdminActionLogger } from './AdminActionLogger.js';
 import { AdminActionType } from '../entities/AdminActionLog.entity.js';
+import bcrypt from "bcrypt";
 
 export class AdminService {
   private userRepo: UserRepository;
@@ -61,9 +62,11 @@ export class AdminService {
    * Create a new backend administrator
    */
   async createAdmin(username: string, password: string, creatorAdminId: number): Promise<User> {
+    const hashedPassword = await bcrypt.hash(password, 12);
+
     const admin = await this.userRepo.createUser({
       username,
-      password,
+      password: hashedPassword,
       status: userStatus.ACTIVE,
       role: userRole.ADMIN,
     } as User);
