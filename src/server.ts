@@ -8,7 +8,8 @@ import { MikroORM } from '@mikro-orm/core';
 import dotenv from 'dotenv';
 import { ormMiddleware } from './middleware/ormMiddleware.js';
 import Router from './routes/index.js';
-
+import swaggerUi from 'swagger-ui-express';
+import YAML from 'yamljs';
 import { DbConfigProviderInterface } from './config/dbConfigProviderInterface.js';
 import { SqliteConfigProvider } from './config/SqliteConfigProvider.js';
 
@@ -25,10 +26,6 @@ const startServer = async () => {
     const config = configProvider.getConfig();
     
     const orm = await MikroORM.init(config);
-
-    // debug
-    console.log(orm.em);
-    console.log(orm.schema);
     
     app.locals.orm = orm;
     app.use(ormMiddleware(orm));
@@ -39,6 +36,10 @@ const startServer = async () => {
     const key = fs.readFileSync(join(__dirname, 'cert', 'key.pem'));
     const cert = fs.readFileSync(join(__dirname, 'cert', 'cert.pem'));
     const server = https.createServer({ key, cert }, app);
+
+    // Swagger setup
+    const swaggerDocument = YAML.load(join(__dirname, '/docs/swagger.yaml'));
+    app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
     app.use('/', Router);
 
