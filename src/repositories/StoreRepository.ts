@@ -1,9 +1,14 @@
 import { EntityManager } from "@mikro-orm/core";
 import { Store } from "../entities/store.entity.js";
 import { User } from "../entities/user.entity.js";
+import { StoreServiceInterface } from "../services/StoreService.js";
 
-export class StoreRepository {
+export class StoreRepository implements StoreServiceInterface {
     constructor(private em: EntityManager) {}
+
+    getReference(id: number): Store {
+        return this.em.getReference(Store, id);
+    }
 
     async findById(id: number): Promise<Store> {
         return this.em.findOneOrFail(Store, { id });
@@ -15,7 +20,7 @@ export class StoreRepository {
         await this.em.flush();
     }
 
-    async createStore(storeData: Store, owner: User): Promise<Store> {
+    async createStore(owner: number, storeData: Store): Promise<Store> {
         const newStore = this.em.create(Store, {...storeData, owner});
         await this.em.persist(newStore).flush();
         return newStore;

@@ -1,17 +1,25 @@
-  import { EntityManager } from '@mikro-orm/core';
-  import { Store } from '../entities/store.entity.js';
-  import { UserRepository } from '../repositories/UserRepository.js';
-  import { StoreRepository } from '../repositories/StoreRepository.js';
+import { Store } from '../entities/store.entity.js';
+import { User } from '../entities/user.entity.js';
+
+interface UserRepositoryInterface {
+    findById(id: number): Promise<User | undefined>;
+    // You may have other User-related methods here
+}
   
-  
+  export interface StoreServiceInterface {
+    linkStoreToUser(userId: number, store: Store): Promise<void>;
+    createStore(ownerId: number, storeData: Store): Promise<Store>;
+    findById(id: number): Promise<Store>;
+    deleteStore(id: number): Promise<void>;
+  }
   
   export class StoreService {
-    private userRepo: UserRepository;
-    private storeRepo: StoreRepository;
+    private storeRepo: StoreServiceInterface;
+    private userRepo: UserRepositoryInterface;
 
-    constructor(em: EntityManager) {
-      this.userRepo = new UserRepository(em);
-      this.storeRepo = new StoreRepository(em);
+    constructor(storeRepo: StoreServiceInterface, userRepo: UserRepositoryInterface) {
+      this.storeRepo = storeRepo;
+      this.userRepo = userRepo;
     }
       
     async linkStoreToUser(userId: number, store: Store): Promise<void> {
@@ -20,7 +28,10 @@
     
       async createStore(ownerId: number, storeData: Store): Promise<Store> {
         const owner = await this.userRepo.findById(ownerId);
-        return this.storeRepo.createStore(storeData, owner);
+        if (!owner) {
+          throw new Error(`Owner (ID ${ownerId}) not found`);
+        }
+        return this.storeRepo.createStore(owner.id, storeData);
     }
 
     async findById(id: number): Promise<Store> {

@@ -1,13 +1,17 @@
-import { EntityManager } from "@mikro-orm/core";
-import { UserRepository } from "../repositories/UserRepository.js";
 import { User, userStatus} from "../entities/user.entity.js";
 import bcrypt from 'bcrypt';
 
+export interface UserRepoInterface {
+    findById(id: number): Promise<User>;
+    createUser(user: User): Promise<User>;
+    updateStatus(id: number, status: userStatus.ACTIVE | userStatus.LOCKED): Promise<void>;
+    deleteUser(id: number): Promise<void>;
+}
 
 export class UserService {
-    private userRepo: UserRepository;
-    constructor(em: EntityManager) {
-        this.userRepo = new UserRepository(em);
+    private userRepo: UserRepoInterface;
+    constructor(userRepo: UserRepoInterface) {
+        this.userRepo = userRepo;
     }
 
     async createUser(user: User): Promise<User> {
@@ -23,11 +27,11 @@ export class UserService {
         }return user;
     }
     async updateStatus(id: number, status: userStatus.ACTIVE | userStatus.LOCKED) {
-    try {
-        await this.userRepo.updateStatus(id, status);
-    } catch (error) {
-        throw new Error(`User with id ${id} not found`);
-    }
+        try {
+            await this.userRepo.updateStatus(id, status);
+        } catch (error) {
+            throw new Error(`User with id ${id} not found`);
+        }
     }
 
     async deleteUser(id: number) {

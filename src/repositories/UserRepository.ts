@@ -1,7 +1,8 @@
 import { EntityManager } from "@mikro-orm/core";
 import { User, userStatus } from "../entities/user.entity.js";
+import { UserRepoInterface } from "../services/UserService.js";
 
-export class UserRepository {
+export class UserRepository implements UserRepoInterface {
     constructor(private em: EntityManager) {}
 
     async findById(id: number): Promise<User> {

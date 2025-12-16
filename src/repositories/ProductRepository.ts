@@ -1,8 +1,9 @@
 import { EntityManager } from "@mikro-orm/core";
 import { Product } from "../entities/product.entity.js";
 import { Store } from "../entities/store.entity.js";
+import { ProductRepoInterface } from "../services/ProductService.js";
 
-export class ProductRepository {
+export class ProductRepository implements ProductRepoInterface {
     constructor(private em: EntityManager) {}
 
     async addProducts(store: Store, products: Product[]): Promise<Product[]> {
