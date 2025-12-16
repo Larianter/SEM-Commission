@@ -24,8 +24,10 @@
     "express": "^5.1.0",
     "mikro-orm": "^6.6.1",
     "nodemon": "^3.1.11",
+    "swagger-ui-express": "^5.0.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
+    "yamljs": "^0.3.0"
     "ts-node": "^10.9.2"
   },
   "devDependencies": {
