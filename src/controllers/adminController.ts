@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import { EntityManager } from '@mikro-orm/core';
 import { AdminService } from '../services/AdminService.js';
-import { userStatus } from '../entities/user.entity';
 
 const getService = (em: EntityManager) => new AdminService(em);
 

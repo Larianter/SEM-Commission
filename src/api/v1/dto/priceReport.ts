@@ -1,3 +1,5 @@
+import strict from "assert/strict";
+
 export interface CreatePriceReportBody {
   barcodeType: string;
   gtin: number;
@@ -21,6 +23,7 @@ export interface CreatePriceReportResponse {
 
 export interface NearbyPriceResult {
   price: number;
+  store: string;
   distanceKm: number;
   label: 'very inexpensive' | 'inexpensive' | 'average' | 'expensive' | 'very expensive';
 }

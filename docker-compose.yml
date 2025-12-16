@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # 1. Your API Service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Set environment variables here, especially for production database connection
+    environment:
+      # If using SQLite, the DB file will be inside the container/volume
+      DB_DRIVER: 'sqlite' 
+      DB_NAME: '/app/data/price-checker.sqlite3'
+    ports:
+      - "8443:8443" # Map host port 8443 to container port 8443
+    # Use a volume to persist the SQLite database file outside the container
+    volumes:
+      - sqlite-data:/app/data
+
+volumes:
+  sqlite-data: # Volume to persist the SQLite database
+  postgres-data: # Volume for persistent PostgreSQL data (if used)
