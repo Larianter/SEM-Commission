@@ -37,6 +37,8 @@ RUN mkdir -p /app/data
 # Adjust these paths based on where your server.ts expects them
 COPY src/cert ./dist/cert
 
+COPY src/docs/swagger.yaml ./dist/docs/swagger.yaml
+
 # Expose the HTTPS port
 EXPOSE 8443
 
