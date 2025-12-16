@@ -25,6 +25,7 @@ const startServer = async () => {
     const config = configProvider.getConfig();
     
     const orm = await MikroORM.init(config);
+    await orm.schema.updateSchema();
 
     // debug
     console.log(orm.em);
