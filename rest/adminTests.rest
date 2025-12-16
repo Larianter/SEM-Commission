@@ -1,0 +1,42 @@
+### Aprove user 42
+POST https://localhost:8443/admin/42/approve
+Content-Type: application/json
+
+{
+  "adminId": 1
+}
+
+### Reject user 43
+POST https://localhost:8443/admin/43/reject
+Content-Type: application/json
+
+
+{
+  "adminId": 1
+}
+
+### Lock user 44
+POST https://localhost:8443/admin/44/lock
+Content-Type: application/json
+
+{
+  "adminId": 1
+}
+
+### unlock user 44
+POST https://localhost:8443/admin/44/unlock
+Content-Type: application/json
+
+{
+  "adminId": 1
+}
+
+### Create new backend admin
+POST https://localhost:8443/admin/create
+Content-Type: application/json
+
+{
+  "username": "newadmin",
+  "password": "newadminpass",
+  "creatorAdminId": 2
+}
