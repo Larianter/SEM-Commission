@@ -10,6 +10,7 @@ export enum AdminActionType {
   REJECT_USER = 'REJECT_USER',
   LOCK_USER = 'LOCK_USER',
   UNLOCK_USER = 'UNLOCK_USER',
+  CREATE_ADMIN = 'CREATE_ADMIN',
 }
 
 /**
@@ -31,8 +32,8 @@ export class AdminActionLog {
   actionType!: AdminActionType;
 
   /** ID of the target user */
-  @Property()
-  targetUserId!: number;
+  @Property({ nullable: true })
+  targetUserId!: number | null;
 
   /** Metadata for extra details about the action */
   @Property({ type: 'json', nullable: true })
@@ -40,5 +41,5 @@ export class AdminActionLog {
 
   /** Timestamp of when the action was performed */
   @Property({ onCreate: () => new Date () })
-  timestamp!: Date;
+  timestamp?: Date;
 };
