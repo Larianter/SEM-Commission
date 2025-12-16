@@ -31,11 +31,11 @@ RUN npm install --omit=dev
 # Copy the compiled application code (the 'dist' directory) from the builder stage
 COPY --from=builder /app/dist ./dist
 
-COPY --from=builder /app/src/entities ./src/entities
+RUN mkdir -p /app/data
 
 # Copy crucial files needed at runtime (like your certificate files)
 # Adjust these paths based on where your server.ts expects them
-COPY src/cert ./cert
+COPY src/cert ./dist/cert
 
 # Expose the HTTPS port
 EXPOSE 8443
@@ -44,4 +44,4 @@ EXPOSE 8443
 ENV NODE_ENV production
 
 # Define the command to run the application (this runs your compiled server.js)
-CMD ["/usr/bin/env", "tsx", "dist/server.js"]
+CMD ["node", "dist/server.js"]

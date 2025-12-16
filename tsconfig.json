@@ -5,8 +5,8 @@
     "outDir": "./dist",
 
     // Environment Settings
-    "module": "ESNext",
-    "moduleResolution": "bundler",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "target": "ES2022",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
@@ -43,7 +43,7 @@
   //ts-node
   "ts-node": {
     "esm": true,
-    "transpileOnly": true
+    "transpileOnly": true,
     },
 
   "include": ["src/**/*.ts", "src/mikro-orm.config.js"],

@@ -10,12 +10,12 @@ services:
     environment:
       # If using SQLite, the DB file will be inside the container/volume
       DB_DRIVER: 'sqlite' 
-      DB_NAME: 'price-checker.sqlite3'
+      DB_NAME: '/app/data/price-checker.sqlite3'
     ports:
       - "8443:8443" # Map host port 8443 to container port 8443
     # Use a volume to persist the SQLite database file outside the container
     volumes:
-      - sqlite-data:/app/price-checker.sqlite3
+      - sqlite-data:/app/data
 
 volumes:
   sqlite-data: # Volume to persist the SQLite database
