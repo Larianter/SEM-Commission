@@ -1,5 +1,5 @@
 import express from 'express';
-import PriceReport from './priceReport.js';
+import ApiV1  from '../api/v1/index.js';
 import user from "./userRoutes.js";
 import store from "./storeRoutes.js";
 import product from "./productRoutes.js";
@@ -8,9 +8,9 @@ import { Request, Response } from 'express';
 
 const Router = express.Router();
 
-Router.use('/api', PriceReport)
+Router.use('/api/v1', ApiV1)
 Router.use('/user', user)
-Router.use('/store', store)
+//Router.use('/store', store)
 Router.use('/product', product)
 Router.use('/admin', admin)
 Router.get('/', (req: Request, res: Response) => {
