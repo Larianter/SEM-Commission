@@ -46,6 +46,6 @@
     "transpileOnly": true,
     },
 
-  "include": ["src/**/*.ts", "src/mikro-orm.config.js"],
+  "include": ["src/**/*.ts", "src/mikro-orm.config.ts"],
   "exclude": ["node_modules", "dist"]
 }
