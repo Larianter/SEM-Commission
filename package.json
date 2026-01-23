@@ -2,19 +2,40 @@
   "name": "sem-commission",
   "version": "1.0.0",
   "description": "GitHub repository for Group 6 of the Software Engineering &amp; Modeling course at Turku University of Applied Sciences",
-  "main": "server.js",
+  "main": "server.ts",
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon server.js"
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "migrate:create": "npx mikro-orm-esm migration:create",
+    "migrate:up": "npx mikro-orm-esm migration:up"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@mikro-orm/migrations": "^6.6.2",
+    "@mikro-orm/reflection": "^6.6.2",
+    "@mikro-orm/sqlite": "^6.6.2",
+    "bcrypt": "^6.0.0",
     "better-sqlite3": "^12.5.0",
     "express": "^5.1.0",
     "mikro-orm": "^6.6.1",
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.1.11",
+    "swagger-ui-express": "^5.0.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "@mikro-orm/cli": "^6.6.2",
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.1",
+    "@types/swagger-ui-express": "^4.1.8",
+    "@types/yamljs": "^0.2.34"
   }
 }

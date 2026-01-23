@@ -1,0 +1,122 @@
+### Add new store user
+POST https://localhost:8443/user/create
+Content-Type: application/json
+
+{
+  "username": "MisterTokmanni",
+  "password": "debugpass",
+  "status": "locked",
+  "role": "store"
+}
+
+### Add a second store user
+POST https://localhost:8443/user/create
+Content-Type: application/json
+
+{
+  "username": "ErkkiEsimerkki",
+  "password": "password123",
+  "status": "locked",
+  "role": "store"
+}
+
+### Delete a store user
+DELETE https://localhost:8443/user/1/delete
+Content-Type: application/json
+
+### Find user by id
+GET https://localhost:8443/user/2
+Content-Type: application/json
+
+### Add a new store
+POST https://localhost:8443/store/create/1
+Content-Type: application/json
+
+{
+  "storeName": "Tokmanni",
+  "lat": 21.20,
+  "lon": 17.22,
+  "owner": 1,
+  "products": []
+}
+### Add a second new store
+POST https://localhost:8443/store/create/2
+Content-Type: application/json
+
+{
+  "storeName": "LIDL",
+  "lat": 17.20,
+  "lon": 19.50,
+  "owner": 2,
+  "products": []
+}
+
+### Find store by ID
+GET https://localhost:8443/store/1
+Content-Type: application/json
+
+### Delete store
+DELETE https://localhost:8443/store/1/delete
+Content-Type: application/json
+
+### Add Products to Store
+POST https://localhost:8443/product/create/1
+Content-Type: application/json
+
+[
+  {
+    "gtin": 1234567890123,
+    "productName": "Milk 1L",
+    "price": 1.99,
+    "date": "2025-12-12T15:00:00.000Z",
+    "reduction": 0
+  },
+  {
+    "gtin": 9876543210987,
+    "productName": "Bread",
+    "price": 2.49
+  }
+]
+
+### Add Products to another Store
+POST https://localhost:8443/product/create/2
+Content-Type: application/json
+
+[
+  {
+    "gtin": 7584567947563,
+    "productName": "Cola 1L",
+    "price": 1.99,
+    "date": "2025-12-12T15:00:00.000Z",
+    "reduction": 0
+  },
+  {
+    "gtin": 5276543275487,
+    "productName": "Cheese",
+    "price": 2.49
+  }
+]
+
+### Delete product by GTIN
+DELETE https://localhost:8443/product/1234567890123/delete
+Content-Type: application/json
+
+### Add reduction to product by GTIN
+POST https://localhost:8443/product/reduction/9876543210987
+Content-Type: application/json
+
+{
+  "reduction": 0.15
+}
+
+### Add group reduction
+POST https://localhost:8443/product/group-reduction/1
+Content-Type: application/json
+
+{
+  "gtin": [
+    1234567890123,
+    9876543210987
+  ],
+  "reduction": 0.25
+}

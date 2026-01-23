@@ -1,0 +1,455 @@
+openapi: 3.0.0
+info:
+  title: Price Checker API
+  version: 1.0.0
+  description: Backend price checker API for the Software Engineering & Modeling course project.
+servers:
+  - url: https://localhost:8443
+    description: Development HTTPS Server
+tags:
+  - name: Users
+    description: Store user management
+  - name: Stores
+    description: Store management
+  - name: Products
+    description: Product and pricing management
+  - name: Price Reports
+    description: User-submitted price reports and comparisons
+  - name: Admin
+    description: Administrative and moderation actions
+
+paths:
+# ----------------------------------------------------------------------
+# A. PRICE REPORT ENDPOINTS (Mounted under /api/v1)
+# ----------------------------------------------------------------------
+  /api/v1/price-reports:
+    post:
+      tags: [Price Reports]
+      summary: Submit a new price report
+      requestBody:
+        description: Price report details
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePriceReportBody'
+      responses:
+        '201':
+          description: Price report created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdResponse'
+        '400':
+          description: Missing required fields
+
+  /api/v1/price-reports/compare:
+    post:
+      tags: [Price Reports]
+      summary: Compare a user-provided price against nearby store prices
+      requestBody:
+        description: Comparison criteria (user location, price, radius)
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FindNearbyRequest'
+      responses:
+        '200':
+          description: List of nearby product prices
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FindNearbyResponse'
+
+# ----------------------------------------------------------------------
+# B. USER ENDPOINTS (Mounted under /user)
+# ----------------------------------------------------------------------
+  /user/create:
+    post:
+      tags: [Users]
+      summary: Create a new store user account
+      requestBody:
+        description: User creation details (username, password, status, role)
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateBody'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdResponse'
+  
+  /user/{userId}:
+    get:
+      tags: [Users]
+      summary: Retrieve a user by ID
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: User data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+  
+  /user/{userId}/delete:
+    delete:
+      tags: [Users]
+      summary: Delete a user by ID
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '204':
+          description: User deleted
+
+# ----------------------------------------------------------------------
+# C. STORE ENDPOINTS (Mounted under /store)
+# ----------------------------------------------------------------------
+  /store/create/{ownerId}:
+    post:
+      tags: [Stores]
+      summary: Create a new store linked to an owner
+      parameters:
+        - $ref: '#/components/parameters/OwnerId'
+      requestBody:
+        description: Store details
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreCreateBody'
+      responses:
+        '201':
+          description: Store created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdResponse'
+      
+  /store/{storeId}:
+    get:
+      tags: [Stores]
+      summary: Retrieve a store by ID
+      parameters:
+        - $ref: '#/components/parameters/StoreId'
+      responses:
+        '200':
+          description: Store data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+
+  /store/{storeId}/delete:
+    delete:
+      tags: [Stores]
+      summary: Delete a store by ID
+      parameters:
+        - $ref: '#/components/parameters/StoreId'
+      responses:
+        '204':
+          description: Store deleted
+
+  /store/{userId}/link:
+    post:
+      tags: [Stores]
+      summary: Link a store to a user (Assumed: user is linking their store ID)
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        description: Store ID to link
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreLinkBody'
+      responses:
+        '200':
+          description: Link successful
+
+# ----------------------------------------------------------------------
+# D. PRODUCT ENDPOINTS (Mounted under /product)
+# ----------------------------------------------------------------------
+  /product/create/{storeId}:
+    post:
+      tags: [Products]
+      summary: Add one or more products to a store
+      parameters:
+        - $ref: '#/components/parameters/StoreId'
+      requestBody:
+        description: List of products to add (array)
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProductCreateItem'
+      responses:
+        '201':
+          description: Products added
+
+  /product/{gtin}/delete:
+    delete:
+      tags: [Products]
+      summary: Delete a product by GTIN
+      parameters:
+        - $ref: '#/components/parameters/Gtin'
+      responses:
+        '204':
+          description: Product deleted
+
+  /product/reduction/{gtin}:
+    post:
+      tags: [Products]
+      summary: Apply a single price reduction to a product
+      parameters:
+        - $ref: '#/components/parameters/Gtin'
+      requestBody:
+        description: Reduction value
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReductionBody'
+      responses:
+        '200':
+          description: Reduction applied
+
+  /product/group-reduction/{storeId}:
+    post:
+      tags: [Products]
+      summary: Apply a bulk price reduction to a group of products in a store
+      parameters:
+        - $ref: '#/components/parameters/StoreId'
+      requestBody:
+        description: List of GTINs and reduction value
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroupReductionBody'
+      responses:
+        '200':
+          description: Group reduction applied
+
+# ----------------------------------------------------------------------
+# E. ADMIN ENDPOINTS (Mounted under /admin)
+# ----------------------------------------------------------------------
+  /admin/create:
+    post:
+      tags: [Admin]
+      summary: Create a new admin user
+      requestBody:
+        description: Admin user creation details (minimal)
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCreateBody' # NEW/MODIFIED SCHEMA
+      responses:
+        '201':
+          description: Admin user created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdResponse'
+
+  /admin/{userId}/approve:
+    post:
+      tags: [Admin]
+      summary: Approve a user account
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200': { description: User approved successfully }
+
+  /admin/{userId}/reject:
+    post:
+      tags: [Admin]
+      summary: Reject a user account
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200': { description: User rejected successfully }
+
+  /admin/{userId}/lock:
+    post:
+      tags: [Admin]
+      summary: Lock a user account
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200': { description: User locked successfully }
+
+  /admin/{userId}/unlock:
+    post:
+      tags: [Admin]
+      summary: Unlock a user account
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200': { description: User unlocked successfully }
+
+
+# ----------------------------------------------------------------------
+# COMPONENTS
+# ----------------------------------------------------------------------
+components:
+  parameters:
+    UserId:
+      in: path
+      name: userId
+      schema: { type: string, example: 1 }
+      required: true
+      description: The ID of the user
+    StoreId:
+      in: path
+      name: storeId
+      schema: { type: string, example: 1 }
+      required: true
+      description: The ID of the store
+    Gtin:
+      in: path
+      name: gtin
+      schema: { type: integer, format: int64, example: 1234567890123 }
+      required: true
+      description: The Global Trade Item Number (GTIN) of the product
+    OwnerId:
+      in: path
+      name: ownerId
+      schema: { type: string, example: 1 }
+      required: true
+      description: The ID of the store owner
+
+  schemas:
+    IdResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 42
+          description: The ID of the newly created resource
+
+    # --- USER SCHEMAS ---
+    UserCreateBody: # Used for standard store user creation
+      type: object
+      required: [username, password, status, role]
+      properties:
+        username: { type: string, example: "MisterTokmanni" }
+        password: { type: string, format: password, example: "debugpass" }
+        status: { type: string, enum: [pending, active, locked], example: "locked" }
+        role: { type: string, enum: [admin, store], example: "store" }
+
+    AdminCreateBody: # MODIFIED: Used for /admin/create based on admin.rest
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string, example: "admin" }
+        password: { type: string, format: password, example: "adminpass" }
+        # status and role are likely set internally by the controller to 'active' and 'admin'
+
+    User: 
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        username: { type: string, example: "MisterTokmanni" }
+        status: { type: string, example: "locked" }
+        role: { type: string, example: "store" }
+
+    # --- STORE SCHEMAS ---
+    StoreCreateBody:
+      type: object
+      required: [storeName, lat, lon, ownerId]
+      properties:
+        storeName: { type: string, example: "Tokmanni" }
+        lat: { type: number, format: float, example: 21.20 }
+        lon: { type: number, format: float, example: 17.22 }
+        ownerId: { type: integer, example: 1, description: "ID of the owner user" }
+
+    Store:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        storeName: { type: string, example: "Tokmanni" }
+        lat: { type: number, format: float, example: 21.20 }
+        lon: { type: number, format: float, example: 17.22 }
+        ownerId: { type: integer, example: 1, description: "ID of the owner user" }
+
+    StoreLinkBody:
+      type: object
+      required: [storeId]
+      properties:
+        storeId: { type: string, example: "STORE-123" }
+
+    # --- PRODUCT SCHEMAS ---
+    ProductCreateItem:
+      type: object
+      required: [gtin, productName, price]
+      properties:
+        gtin: { type: integer, format: int64, example: 1234567890123 }
+        productName: { type: string, example: "Milk 1L" }
+        price: { type: number, format: float, example: 1.99 }
+        date: { type: string, format: date-time, description: "Optional creation date" }
+        reduction: { type: number, format: float, example: 0, description: "Initial reduction percentage" }
+        
+    ReductionBody:
+      type: object
+      required: [reduction]
+      properties:
+        reduction: { type: number, format: float, example: 0.15, description: "Reduction percentage (e.g., 0.15 for 15%)" }
+
+    GroupReductionBody:
+      type: object
+      required: [gtin, reduction]
+      properties:
+        gtin:
+          type: array
+          items:
+            type: integer
+            format: int64
+            example: 1234567890123
+        reduction: { type: number, format: float, example: 0.25, description: "Reduction percentage (e.g., 0.25 for 25%)" }
+        
+    # --- PRICE REPORT SCHEMAS ---
+    CreatePriceReportBody:
+      type: object
+      required: [barcodeType, gtin, price, latitude, longitude]
+      properties:
+        barcodeType: { type: string, example: "EAN-13" }
+        gtin: { type: integer, example: 1234567890123 }
+        price: { type: number, example: 20000, description: "Price in cents/smallest unit" }
+        latitude: { type: number, format: float, example: 60.4518 }
+        longitude: { type: number, format: float, example: 22.2666 }
+
+    FindNearbyRequest:
+      type: object
+      required: [gtin, price, latitude, longitude, radiusKm]
+      properties:
+        gtin: { type: integer, example: 1234567890123 }
+        price: { type: number, example: 50, description: "Reference price for labeling" }
+        latitude: { type: number, format: float, example: 60.17 }
+        longitude: { type: number, format: float, example: 24.94 }
+        radiusKm: { type: number, example: 10000 }
+        
+    FindNearbyResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/NearbyPriceResult'
+            
+    NearbyPriceResult:
+      type: object
+      properties:
+        price: { type: number, example: 45.50 }
+        store: { type: string, example: "Mega Store East" }
+        label: { type: string, example: "very inexpensive" }
+        distanceKm: { type: number, example: 5.2 }
